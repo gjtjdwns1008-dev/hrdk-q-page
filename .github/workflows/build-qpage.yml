@@ -291,6 +291,10 @@ jobs:
           PY
           echo '### 방문자 집계 — GoatCounter 스니펫 주입(외부 최신판)' >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 종목 변천 안내 띠 주입 (홈 맨 위 · history 폴더가 있을 때만 · 실패해도 배포 계속)
+        run: |
+          python tools/history_banner.py dist/index.html || echo "::warning::종목 변천 안내 띠 주입 실패 — 띠 없이 배포합니다."
+
       - name: 방문 통계 수집·관제판 생성 (/stats · 허브 내장 — 토큰 없으면 건너뜀, 실패해도 배포 계속)
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}

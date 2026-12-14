@@ -233,6 +233,8 @@ jobs:
           cp "$LATEST" dist/index.html
           [ -f robots.txt ] && cp robots.txt dist/ || true
           touch dist/.nojekyll
+          # 종목 변천 페이지(history/ 폴더의 정적 파일) — 폴더가 없으면 아무 일도 하지 않는다 (2026-12-14 추가)
+          [ -d history ] && cp -r history dist/history || true
           {
             echo "### 배포 산출물"
             echo "- 홈(index)으로 배포된 파일: \`$LATEST\`"

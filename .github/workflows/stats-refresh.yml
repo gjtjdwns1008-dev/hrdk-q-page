@@ -181,6 +181,8 @@ jobs:
           cp "$LATEST" dist/index.html
           [ -f robots.txt ] && cp robots.txt dist/ || true
           touch dist/.nojekyll
+          # 종목 변천 페이지(history/ 폴더의 정적 파일) — 폴더가 없으면 아무 일도 하지 않는다 (2026-12-14 추가)
+          [ -d history ] && cp -r history dist/history || true
 
       - name: 우대법령 오버레이 주입 (본 작업과 동일 · 실패 시 순정본)
         if: steps.mode.outputs.deploy == 'true'

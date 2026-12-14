@@ -296,7 +296,7 @@ function drawCmp(){
   $('cmpMsg').textContent='';
 }
 function setYear(y,focus){
-  curYear=y;$('yrs').querySelectorAll('button').forEach(b=>{const on=+b.dataset.y===y;b.setAttribute('aria-pressed',on);if(on){b.scrollIntoView({block:'nearest',inline:'center'});if(focus)b.focus()}});
+  curYear=y;$('yrs').querySelectorAll('button').forEach(b=>{const on=+b.dataset.y===y;b.setAttribute('aria-pressed',on);if(on){const w=b.parentElement;w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-b.offsetWidth)/2;if(focus)b.focus()}});
   const es=E.filter(e=>e.y===y).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:TYPES.indexOf(a.type)-TYPES.indexOf(b.type));
   const c=flowData.find(c=>c.y===y);
   $('yrN').innerHTML=`<b>${y}년</b> 변천 ${es.length}건 · 연말 ${c.n}종목${es.length?' ('+TYPES.filter(t=>c[t]).map(t=>`${t} ${c[t]}`).join(', ')+')':''}`;

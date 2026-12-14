@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>국가기술자격 종목 변천</title>
+<meta name="claude:search" content="국가기술자격 종목의 신설, 폐지, 명칭변경, 통합, 분할 이력을 2001년부터 2028년까지 보여주는 조회 페이지. 연도별 종목 수 흐름 차트, 종목 이름으로 찾는 계보 타임라인, 오늘 유효한 종목 목록, 연도별 변천 목록이 있다. 연도별 전년 비교표를 인쇄하거나 복사할 수 있다. 종이색 바탕에 남색 제목과 겹줄 머리, 유형별 색 표시를 쓴 공문서풍 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 디자인 계획 (Q-Page 자격정보집과 한 식구로 보이게)
+   주제: 국가기술자격 종목의 2001~2028 변천 연표. 읽는 사람: 자격 업무 담당자와 수험생.
+   모양: 공문서 표지 같은 머리(겹줄·남색 제목·금색 장식), 종이색 바탕 위 흰 지면, 지면마다 남색 윗줄.
+   색: Q-Page의 종이·남색·금색·인장 빨강. 변천 유형 5색은 같은 채도로 맞춤.
+   글꼴: Noto Sans KR 하나로, 굵기로 위계. 배치: 머리 → 흐름 → 계보 → 연도별(목록·비교표) → 오늘 종목. */
+:root{color-scheme:light;
+--bg:#FFFFFF;--paper:#F5F6F9;--ink:#20242E;--mut:#6E7480;--plane:#EEF1F6;--rule:#DEE3EB;
+--navy:#1F3864;--navy-deep:#152A4E;--gold:#B08A1F;--seal:#C2402F;--hi:#2E5FA3;
+--신설:#C2402F;--폐지:#8B3FA8;--명칭변경:#245FB0;--통합:#B8700F;--분할:#12836A;
+--sans:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:26px max(20px,3vw) 40px;display:grid;gap:18px}
+.mast{text-align:center;padding:0 0 4px}
+.mast .dbl{height:5px;border-top:2px solid var(--navy-deep);border-bottom:1px solid var(--navy-deep)}
+.mast .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px 0 6px;font-size:13.5px;font-weight:500;letter-spacing:.28em;color:var(--mut);white-space:nowrap}
+.mast .eyebrow::before,.mast .eyebrow::after{content:"";height:1px;width:min(110px,12vw);background:var(--rule)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0;font-weight:900;color:var(--navy-deep);text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--seal)}
+.orn{display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0 12px}
+.orn::before,.orn::after{content:"";width:34px;height:3px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.orn i{width:9px;height:9px;border:1.5px solid var(--gold);transform:rotate(45deg);margin:0 3px;background:var(--paper)}
+.mast #sub{font-size:17px;font-weight:500;margin:0 auto 14px;max-width:60ch;color:var(--ink);word-break:keep-all}
+.mast .meta{border-top:1px solid var(--rule);margin:0 0 18px;padding-top:12px;font-size:13px;color:var(--mut);max-width:none}
+.mast .meta a{color:var(--navy);font-weight:500}
+.band{background:var(--bg);border:1px solid #E2E7EF;border-top:3px solid var(--navy);padding:clamp(18px,2.6vw,28px) clamp(16px,2.8vw,30px)}
+h2{font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700;color:var(--navy-deep)}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}.sm{font-size:14px}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;background:var(--bg);border:1px solid #E2E7EF;border-top:3px solid var(--navy)}
+.lead div{padding:14px 18px 12px;border-left:1px solid var(--rule)}
+.lead div:first-child{border-left:0}
+.lead b{display:block;font-size:clamp(24px,2.8vw,30px);line-height:1.15;color:var(--navy-deep);font-weight:700}
+.lead span{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:360px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:10px 0 0;color:var(--mut)}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+label{font-weight:700;font-size:13.5px;color:var(--navy-deep);display:block;margin:0 0 6px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #C9D1DE;padding:10px 14px;min-height:44px;width:100%;max-width:440px;border-radius:8px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.sugg{list-style:none;margin:4px 0 0;padding:0;max-width:440px;border:1px solid #C9D1DE;border-radius:8px;max-height:260px;overflow:auto;display:none;background:var(--bg)}
+.sugg li button{all:unset;display:block;width:100%;box-sizing:border-box;padding:10px 14px;cursor:pointer;min-height:44px}
+.sugg li button:hover,.sugg li button:focus{background:var(--plane)}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end}
+.lin{position:relative;margin-top:16px;background:var(--paper);border:1px solid var(--rule);min-height:120px}.lin>svg{display:block;width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;color:var(--navy-deep);font-size:13.5px;border-bottom:2px solid var(--navy);background:var(--plane)}
+td.n{text-align:right;white-space:nowrap}
+.t{white-space:nowrap;font-weight:700}
+.chk{color:var(--seal);font-size:13px}
+.scroll{overflow-x:auto}.cap{max-height:520px;overflow:auto;border-bottom:2px solid var(--navy)}
+.cap thead th{position:sticky;top:0}
+a{color:inherit}button.lk{all:unset;cursor:pointer;color:var(--navy);text-decoration:underline;text-decoration-color:#B9C4D8;text-underline-offset:3px}
+button.lk:hover{text-decoration-color:var(--navy)}button.lk:focus-visible{outline:3px solid var(--hi)}
+.yrs{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid #C9D1DE;border-radius:8px;background:var(--bg)}
+.yrs button{all:unset;flex:none;scroll-snap-align:start;padding:9px 12px;min-width:56px;text-align:center;cursor:pointer;border-right:1px solid var(--rule);color:var(--ink)}
+.yrs button:hover{background:var(--plane)}
+.yrs button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.yrs button:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
+.vw{display:flex;gap:0;margin:14px 0 0}.vw button{all:unset;cursor:pointer;padding:8px 18px;min-height:26px;border:1px solid var(--navy);color:var(--navy);font-weight:700;font-size:14.5px}
+.vw button:first-child{border-radius:8px 0 0 8px}.vw button:last-child{border-radius:0 8px 8px 0}
+.vw button+button{border-left:0}.vw button[aria-pressed=true]{background:var(--navy);color:#fff}.vw button:focus-visible{outline:3px solid var(--hi)}
+.act{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 12px}
+.act button{all:unset;cursor:pointer;border:1px solid var(--navy);color:var(--navy);padding:8px 16px;font-weight:700;font-size:14.5px;border-radius:8px}
+.act button#cmpPrint{background:var(--navy);color:#fff}.act button:hover{background:var(--navy-deep);color:#fff}.act button:focus-visible{outline:3px solid var(--hi)}
+table.cmp{width:auto;min-width:min(100%,660px);font-size:15px;border:2px solid var(--navy-deep)}
+table.cmp th,table.cmp td{border:1px solid #6B7689;text-align:center;vertical-align:middle;padding:6px 12px;color:var(--ink);word-break:keep-all;background:var(--bg)}
+table.cmp thead th{font-weight:700;font-size:15px;color:var(--navy-deep);border-bottom:1px solid #6B7689}
+table.cmp thead th.cn{background:#E4E9F3;font-weight:500}
+table.cmp th.ty,table.cmp th.gr{font-weight:700;white-space:nowrap;color:var(--ink)}
+footer{font-size:13px;color:var(--mut);text-align:center;padding:6px 0 0}footer p{max-width:none;margin:0 0 4px}
+@media print{body.pc .wrap>*:not(#yearly){display:none}body.pc #yearly>*:not(#cmpWrap){display:none}body.pc .act{display:none}body.pc .wrap{padding:0;max-width:none;display:block}body.pc .band{padding:0;border:0}body.pc,html{background:#fff}body.pc table.cmp{font-size:11pt;width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}body.pc table.cmp tr{break-inside:avoid}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}.fig{min-height:300px}.lead div{border-left:0;border-top:1px solid var(--rule)}.lead div:first-child{border-top:0}.mast .eyebrow{letter-spacing:.04em;font-size:12.5px;gap:8px}.mast .eyebrow::before,.mast .eyebrow::after{width:18px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="dbl"></div>
+  <p class="eyebrow">2001–2028 법령으로 보는 종목의 역사</p>
+  <h1 id="ttl">국가기술자격 <em>종목 변천</em></h1>
+  <div class="orn" aria-hidden="true"><i></i></div>
+  <p id="sub">자료를 불러오는 중…</p>
+  <p class="meta" id="src"></p>
+  <div class="dbl"></div>
+</header>
+<div class="lead" id="lead"></div>
+
+<section class="band" aria-labelledby="h-flow">
+  <h2 id="h-flow">종목 수는 이렇게 움직였어요</h2>
+  <p class="mut sm">연말 기준 전체 종목 수. 아래 눈금은 그해 시험에 적용된 변천 건수(이전→이후 한 쌍 = 1건)예요. 막대를 누르면 그해 변천 목록으로 가요.</p>
+  <div class="fig" id="flowBox"><svg id="flow" role="img" aria-label="연도별 종목 수와 변천 건수"></svg></div>
+  <div class="key" id="key"></div>
+</section>
+
+<section class="band" aria-labelledby="h-lin">
+  <h2 id="h-lin">종목 계보 찾기</h2>
+  <p class="mut sm">옛 이름으로 찾아도 돼요. 이름이 같은 다른 시기 종목은 따로 나와요.</p>
+  <label for="q">종목명</label>
+  <input id="q" type="search" autocomplete="off" placeholder="예: 목재가공기능사, 위험물, 기상" aria-controls="sugg">
+  <ul class="sugg" id="sugg" role="listbox"></ul>
+  <div id="linHead" style="margin-top:18px"></div>
+  <div class="lin" id="linBox" hidden><svg id="lin"></svg></div>
+  <div class="scroll" id="linTbl"></div>
+</section>
+
+<section class="band" aria-labelledby="h-yr" id="yearly">
+  <h2 id="h-yr">연도별 변천 목록</h2>
+  <div class="yrs" id="yrs" role="group" aria-label="연도 선택"></div>
+  <div class="vw" role="group" aria-label="보기 방식"><button type="button" id="vList" aria-pressed="true">변천 목록</button><button type="button" id="vCmp" aria-pressed="false">전년 비교표</button></div>
+  <p id="yrN" style="margin-top:14px"></p>
+  <div class="scroll" id="listWrap"><table class="stack"><thead><tr><th>법령 시행일</th><th>유형</th><th>이전 종목</th><th>이후 종목</th><th>근거·확인</th></tr></thead><tbody id="yrT"></tbody></table></div>
+  <div id="cmpWrap" hidden>
+    <div class="act"><button type="button" id="cmpPrint">이 표 인쇄</button><button type="button" id="cmpCopy">표 복사 (엑셀·한글에 붙여넣기)</button><span class="mut sm" id="cmpMsg" role="status"></span></div>
+    <div class="scroll" id="cmpBox"></div>
+    <p class="mut sm" style="margin-top:10px">그해 시험에 적용된 변천 기준이에요. 통합은 합쳐지기 전 종목을 모두 왼쪽에 적었어요. 종목 수는 연말 기준 전체 종목 수예요. 공단 종목 수와 기관 표시는 Q-PAGE 종목마스터의 지금 기준 수탁기관으로 계산했고, 모든 종목의 기관을 아는 2023~2027년에만 나와요.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-day">
+  <h2 id="h-day">오늘 유효한 종목 목록</h2>
+  <div class="row">
+        <div><label for="gr">등급</label><select id="gr"><option value="">전체</option></select></div>
+    <div><label for="f">이름 거르기</label><input id="f" type="search" placeholder="일부만 입력"></div>
+  </div>
+  <p id="dayN" style="margin-top:14px"></p>
+  <div class="cap"><table class="stack"><thead><tr><th>종목코드</th><th>등급</th><th>종목명</th><th>직무</th><th>유효 기간</th></tr></thead><tbody id="dayT"></tbody></table></div>
+</section>
+
+<footer>
+  <p>근거 법령은 국가법령정보센터(법제처)의 국가기술자격법 시행령·시행규칙 시행본에서 종목 표를 개정 전후로 비교해 적었어요.</p>
+  <p>법령 시행일과 시험에 적용된 해가 다른 종목은 두 가지를 함께 적었어요. 공식 정보는 Q-Net과 국가법령정보센터를 확인하세요.</p>
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES=['신설','폐지','명칭변경','통합','분할'];
+const col=t=>`var(--${t})`;
+let I=[],E=[],byId={},flowData=[],curYear=2026,view='list';
+const HRDK='한국산업인력공단';
+const CT=['신설','폐지','통합','분할','명칭변경'],CG=['기술사','기능장','기사','산업기사','기능사','서비스'];
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>s?s.replaceAll('-','.'):'';
+const valid=(it,d)=>it.start<=d&&(!it.end||it.end>=d);
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{$('sub').textContent='자료(data.json)를 불러오지 못했어요: '+e.message});
+
+function init(D){
+  I=D.items.map(a=>({id:a[0],code:a[1],grade:a[2],name:a[3],field:a[4],s:a[5],e:a[6],org:a[7]||'',start:pd(a[5]),end:pd(a[6])}));
+  I.forEach(x=>byId[x.id]=x);
+  E=D.events.map(a=>({id:a[0],grp:a[1],date:a[2],type:a[3],grade:'',b:a[4],bid:a[5],a:a[6],aid:a[7],basis:a[8],chk:a[9],ap:a[10],y:a[10]||+a[2].slice(0,4)}));
+  // 이름으로 보완 연결
+  const nameAt=(n,d,side)=>I.filter(x=>x.name===n&&(side==='b'?(x.start<d&&(!x.end||x.end>=new Date(d-864e5))):(x.start<=d&&(!x.end||x.end>=d))));
+  E.forEach(e=>{const d=pd(e.date);if(e.b&&!e.bid){const m=nameAt(e.b,d,'b');if(m.length===1)e.bid=m[0].id}if(e.a&&!e.aid){const m=nameAt(e.a,d,'a');if(m.length===1)e.aid=m[0].id}});
+  E.forEach(e=>{e.grade=(byId[e.bid]||byId[e.aid]||{}).grade||''});
+  $('src').innerHTML=`종목 ${I.length}줄 · 변천 ${E.length}건 수록 · 자료 기준 ${esc(D.built)} · 한국산업인력공단 · <a href="../">Q-Page 자격정보집으로</a>`;
+  for(let y=2001;y<=2028;y++){const d=new Date(y,11,31);const act=I.filter(x=>valid(x,d)),c={y,n:act.length,h:act.some(x=>!x.org)?null:act.filter(x=>x.org===HRDK).length};TYPES.forEach(t=>c[t]=E.filter(e=>e.y===y&&e.type===t).length);flowData.push(c)}
+  const today=new Date(),td=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  const nNow=I.filter(x=>valid(x,td)).length, ny=today.getFullYear()+1, nNext=I.filter(x=>valid(x,new Date(ny,0,1))).length;
+  const up=E.filter(e=>pd(e.date)>td).sort((a,b)=>a.date<b.date?-1:1);
+  const upY=up.length?up[0].y:null, upE=up.filter(e=>e.y===upY);
+  $('sub').textContent=`오늘 기준 ${nNow}종목이에요. ${ny}년 1월 1일에는 ${nNext}종목이 돼요${upE.length?` — ${upE.map(e=>e.type==='폐지'?e.b+' 폐지':e.type==='신설'?e.a+' 신설':e.b+'→'+e.a).join(', ')}.`:'.'}`;
+  const tot=TYPES.map(t=>[t,E.filter(e=>e.type===t).length]);
+  $('lead').innerHTML=[[nNow,'오늘 유효한 종목'],[flowData[0].n+'→'+nNow,'2001년 대비'],[tot[0][1]+' / '+tot[1][1],'2001년 이후 신설 / 폐지'],[tot[2][1]+' / '+(tot[3][1]+tot[4][1]),'명칭변경 / 통합·분할(종목 쌍)']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('key').innerHTML=TYPES.map(t=>`<span><i style="background:${col(t)}"></i>${t}</span>`).join('')+'<span><i style="background:var(--navy);height:2px;vertical-align:4px"></i>종목 수</span>';
+  const flowRO=new ResizeObserver(drawFlow);flowRO.observe($('flowBox'));
+  const gs=[...new Set(I.map(x=>x.grade))];$('gr').innerHTML+=gs.map(g=>`<option>${esc(g)}</option>`).join('');
+  ['gr','f'].forEach(k=>$(k).addEventListener('input',drawDay));drawDay();
+  $('yrs').innerHTML=flowData.map(c=>`<button type="button" data-y="${c.y}" aria-pressed="false">${c.y}</button>`).join('');
+  $('yrs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setYear(+b.dataset.y)});
+  $('yrs').addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();setYear(Math.min(2028,Math.max(2001,curYear+(ev.key==='ArrowRight'?1:-1))),true)}});
+  const setView=v=>{view=v;$('vList').setAttribute('aria-pressed',v==='list');$('vCmp').setAttribute('aria-pressed',v==='cmp');$('listWrap').hidden=v!=='list';$('cmpWrap').hidden=v!=='cmp';if(v==='cmp')drawCmp()};
+  $('vList').onclick=()=>setView('list');$('vCmp').onclick=()=>setView('cmp');
+  $('cmpPrint').onclick=()=>{document.body.classList.add('pc');try{window.print()}catch(e){$('cmpMsg').textContent='이 화면에서는 인쇄 창을 열 수 없어요. 표 복사를 쓰거나 엑셀 파일을 이용해 주세요.'}};
+  addEventListener('afterprint',()=>document.body.classList.remove('pc'));
+  $('cmpCopy').onclick=()=>{const t=$('cmpBox').querySelector('table');if(!t)return;const r=document.createRange();r.selectNode(t);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}$('cmpMsg').textContent=ok?'복사했어요. 엑셀이나 한글에 붙여 넣으면 표 모양 그대로 들어가요.':'표를 선택해 뒀어요. Ctrl+C를 눌러 복사해 주세요.';if(ok)sel.removeAllRanges()};
+  setYear(Math.min(2028,Math.max(2001,today.getFullYear())));
+  setupSearch();
+  const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])showLineage(h)};fromHash();addEventListener('hashchange',fromHash);
+}
+
+function drawFlow(){
+  const s=$('flow'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const narrow=W<520,pl=narrow?34:44,pr=10,top=14,ch=Math.round(H*.58),gap=26,bh=H-top-ch-gap-22;
+  const n=flowData.length,x=i=>pl+(W-pl-pr)*(i+.5)/n,bw=Math.max(4,(W-pl-pr)/n*.62);
+  const mn=500,mx=650,yv=v=>top+ch-(v-mn)/(mx-mn)*ch;
+  const maxE=Math.max(...flowData.map(c=>TYPES.reduce((a,t)=>a+c[t],0)));
+  let g='';
+  [500,550,600,650].forEach(v=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${yv(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`);
+  g+=`<path d="${flowData.map((c,i)=>(i?'L':'M')+x(i)+','+yv(c.n)).join('')}" fill="none" stroke="var(--navy)" stroke-width="2.5"/>`;
+  flowData.forEach((c,i)=>{g+=`<circle cx="${x(i)}" cy="${yv(c.n)}" r="${narrow?2.5:3.5}" fill="var(--bg)" stroke="var(--navy)" stroke-width="2"/>`});
+  const lab=[0,4,9,11,23,25,27];lab.forEach(i=>{const c=flowData[i];if(narrow&&![0,11,27].includes(i))return;g+=`<text x="${x(i)}" y="${yv(c.n)-10}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink)">${c.n}</text>`});
+  const by=top+ch+gap;
+  flowData.forEach((c,i)=>{let yy=by+bh;TYPES.forEach(t=>{if(!c[t])return;const h=c[t]/maxE*bh;yy-=h;g+=`<rect x="${x(i)-bw/2}" y="${yy}" width="${bw}" height="${h}" fill="${col(t)}"><title>${c.y} ${t} ${c[t]}건</title></rect>`});
+    g+=`<rect x="${x(i)-(W-pl-pr)/n/2}" y="${top}" width="${(W-pl-pr)/n}" height="${H-top}" fill="transparent" style="cursor:pointer" data-y="${c.y}"><title>${c.y}년: ${c.n}종목, 변천 ${TYPES.reduce((a,t)=>a+c[t],0)}건</title></rect>`;
+    if(!narrow||i%3===0)g+=`<text x="${x(i)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mut)">${narrow?"'"+String(c.y).slice(2):c.y}</text>`});
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${by+bh}" y2="${by+bh}" stroke="var(--ink)"/><text x="${pl-6}" y="${by+10}" text-anchor="end" font-size="12" fill="var(--mut)">${maxE}</text>`;
+  s.innerHTML=g;
+  s.onclick=ev=>{const r=ev.target.closest('[data-y]');if(r){setYear(+r.dataset.y);$('yearly').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+}
+
+function setupSearch(){
+  const q=$('q'),ul=$('sugg');
+  const run=()=>{const v=q.value.trim().replace(/\s/g,'');if(!v){ul.style.display='none';return}
+    const m=I.filter(x=>x.name.replace(/\s/g,'').includes(v)).slice(0,30);
+    ul.innerHTML=m.length?m.map(x=>`<li><button type="button" data-id="${x.id}">${esc(x.name)} <span class="mut sm">${esc(x.grade)} · ${fmt(x.s)}~${x.e?fmt(x.e):'현행'}</span></button></li>`).join(''):'<li class="mut" style="padding:10px 12px">맞는 종목이 없어요</li>';
+    ul.style.display='block'};
+  q.addEventListener('input',run);
+  q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){const b=ul.querySelector('button');if(b){e.preventDefault();b.focus()}}if(e.key==='Enter'){const b=ul.querySelector('button');if(b){e.preventDefault();b.click()}}});
+  ul.addEventListener('keydown',e=>{const b=document.activeElement;if(e.key==='ArrowDown'){e.preventDefault();b.closest('li').nextElementSibling?.querySelector('button')?.focus()}if(e.key==='ArrowUp'){e.preventDefault();const p=b.closest('li').previousElementSibling?.querySelector('button');p?p.focus():q.focus()}});
+  ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ul.style.display='none';q.value=byId[b.dataset.id].name;location.hash=b.dataset.id;showLineage(b.dataset.id)});
+}
+
+function component(id){
+  const seen=new Set([id]),st=[id],evs=new Set();
+  while(st.length){const c=st.pop();E.forEach(e=>{if(e.bid===c||e.aid===c){evs.add(e);[e.bid,e.aid].forEach(o=>{if(o&&!seen.has(o)&&seen.size<60){seen.add(o);st.push(o)}})}})}
+  return{ids:[...seen].map(i=>byId[i]).sort((a,b)=>a.start-b.start||a.name.localeCompare(b.name,'ko')),evs:[...evs].sort((a,b)=>a.date<b.date?-1:1)};
+}
+let linRO=null;
+function showLineage(id){
+  const it=byId[id];const{ids,evs}=component(id);
+  const now=evs.length?'':' 이 종목은 기록된 변천이 없어요.';
+  const fin=ids.filter(x=>!x.end).map(x=>x.name);
+  $('linHead').innerHTML=`<h2 style="font-size:20px">${esc(it.name)} <span class="mut sm" style="font-weight:400">${esc(it.grade)} · 코드 ${esc(it.code||'미정')} · ${fmt(it.s)}~${it.e?fmt(it.e):'현행'}</span></h2><p class="sm">계보에 종목 ${ids.length}개, 변천 ${evs.length}건.${fin.length?' 지금 이어지는 종목: '+esc(fin.join(', '))+'.':(evs.some(e=>e.chk)?' 이후 종목 연결은 아직 확인이 필요해요.':' 현재 이어지는 종목 없음(폐지).')}${now}</p>`;
+  $('linBox').hidden=false;
+  const draw=()=>{const s=$('lin'),W=s.clientWidth||$('linBox').clientWidth;const narrow=W<520;
+    const rh=30,pt=26,lw=narrow?0:180,H=pt+ids.length*rh+10;s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const t0=new Date(2001,0,1),t1=new Date(2029,0,1),xx=d=>lw+8+(W-lw-16)*((d-t0)/(t1-t0));
+    const row={};ids.forEach((x,i)=>row[x.id]=i);
+    let g='';for(let y=2001;y<=2029;y+=narrow?7:4){g+=`<line x1="${xx(new Date(y,0,1))}" x2="${xx(new Date(y,0,1))}" y1="${pt-6}" y2="${H}" stroke="var(--rule)"/><text x="${xx(new Date(y,0,1))+3}" y="${pt-10}" font-size="12" fill="var(--mut)">${y}</text>`}
+    ids.forEach((x,i)=>{const y=pt+i*rh,a=xx(x.start),b=xx(x.end?new Date(+x.end+864e5):t1);
+      g+=`<rect x="${a}" y="${y+6}" width="${Math.max(2,b-a)}" height="${rh-14}" fill="${x.id===id?'var(--navy)':'var(--mut)'}" opacity="${x.id===id?1:.55}"><title>${esc(x.name)} ${fmt(x.s)}~${x.e?fmt(x.e):'현행'}</title></rect>`;
+      const tx=narrow?a+4:lw;g+=narrow?`<text x="${Math.min(tx,W-150)}" y="${y+4}" font-size="12" fill="var(--ink)">${esc(x.name)}</text>`:`<text x="${lw-6}" y="${y+rh/2+4}" text-anchor="end" font-size="13" fill="var(--ink)" font-weight="${x.id===id?700:400}">${esc(x.name.length>13?x.name.slice(0,12)+'…':x.name)}</text>`});
+    evs.forEach(e=>{const d=pd(e.date),X=xx(d);if(e.bid in row&&e.aid in row){const y1=pt+row[e.bid]*rh+rh/2-1,y2=pt+row[e.aid]*rh+rh/2-1;g+=`<path d="M${X-6},${y1} C${X},${y1} ${X},${y2} ${X+6},${y2}" fill="none" stroke="${col(e.type)}" stroke-width="2.5"><title>${e.date} ${e.type}: ${esc(e.b)} → ${esc(e.a)}</title></path>`}
+      else{const r=e.aid in row?row[e.aid]:row[e.bid];if(r==null)return;g+=`<circle cx="${X}" cy="${pt+r*rh+rh/2-1}" r="5" fill="${col(e.type)}"><title>${e.date} ${e.type}: ${esc(e.b||e.a)}</title></circle>`}});
+    s.innerHTML=g};
+  if(linRO)linRO.disconnect();linRO=new ResizeObserver(draw);linRO.observe($('linBox'));
+  $('linTbl').innerHTML=evs.length?`<table class="stack" style="margin-top:14px"><thead><tr><th>법령 시행일</th><th>유형</th><th>이전 종목</th><th>이후 종목</th><th>근거·확인</th></tr></thead><tbody>${evs.map(rowHtml).join('')}</tbody></table>`:'';
+}
+const nameBtn=(n,id)=>n?(id?`<button type="button" class="lk" data-go="${id}">${esc(n)}</button>`:esc(n)):'—';
+const rowHtml=e=>`<tr><td class="n">${fmt(e.date)}${e.ap&&e.ap!==+e.date.slice(0,4)?`<div class="mut sm">시험 적용 ${e.ap}년</div>`:''}</td><td class="t" style="color:${col(e.type)}">${e.type}</td><td>${nameBtn(e.b,e.bid)}</td><td>${nameBtn(e.a,e.aid)}</td><td>${esc(e.basis)}${e.chk?`<div class="chk">확인 필요: ${esc(e.chk)}</div>`:''}</td></tr>`;
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const id=b.dataset.go;$('q').value=byId[id].name;location.hash=id;showLineage(id);$('h-lin').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+function drawDay(){
+  const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()),v=ds(d),g=$('gr').value,f=$('f').value.trim().replace(/\s/g,'');
+  const all=I.filter(x=>valid(x,d)),m=all.filter(x=>(!g||x.grade===g)&&(!f||x.name.replace(/\s/g,'').includes(f)));
+  $('dayN').innerHTML=`<b>${fmt(v)}</b> 기준 유효 종목 <b>${all.length}</b>개${m.length!==all.length?` 중 ${m.length}개 표시`:''}.`;
+  $('dayT').innerHTML=m.map(x=>`<tr><td class="n">${esc(x.code||'미정')}</td><td>${esc(x.grade)}</td><td>${nameBtn(x.name,x.id)}</td><td>${esc(x.field)}</td><td class="n">${fmt(x.s)}~${x.e?fmt(x.e):'현행'}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">조건에 맞는 종목이 없어요</td></tr>';
+}
+function cmpBlocks(y){
+  const g=new Map();
+  E.filter(e=>e.y===y).forEach(e=>{const k=e.grp+'|'+e.type+'|'+e.grade;if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
+  const jan=new Date(y,0,1),dec=new Date(y,11,31),out=[];
+  g.forEach(es=>{const t=es[0].type,b=[],a=[];
+    es.forEach(e=>{if(e.b&&!b.includes(e.b))b.push(e.b);const o=(byId[e.aid]||{}).org,an=e.a&&o&&o!==HRDK?e.a+'\n('+o+' 종목)':e.a;if(an&&!a.includes(an))a.push(an)});
+    const d0=pd(es[0].date),ref=d0<jan?d0:jan;
+    if(t==='통합')es.forEach(e=>{const it=byId[e.aid];if(it&&it.start<ref&&!b.includes(it.name))b.push(it.name)});
+    if(t==='분할')es.forEach(e=>{const it=byId[e.bid];if(it&&(!it.end||it.end>=dec)&&!a.includes(it.name))a.unshift(it.name)});
+    b.sort((p,q)=>p.localeCompare(q,'ko'));a.sort((p,q)=>p.localeCompare(q,'ko'));
+    out.push({type:t,grade:es[0].grade,b:b.length?b:['–'],a:a.length?a:['–']})});
+  const gi=x=>{const i=CG.indexOf(x);return i<0?9:i},k=x=>x.b[0]!=='–'?x.b[0]:x.a[0];
+  return out.sort((p,q)=>CT.indexOf(p.type)-CT.indexOf(q.type)||gi(p.grade)-gi(q.grade)||k(p).localeCompare(k(q),'ko'));
+}
+function drawCmp(){
+  const y=curYear,bl=y>2001?cmpBlocks(y):[],c=flowData.find(c=>c.y===y),p=flowData.find(c=>c.y===y-1);
+  if(!bl.length){$('cmpBox').innerHTML=`<p class="mut">${y}년에는 전년과 달라진 종목이 없어요.</p>`;return}
+  const d=c.n-p.n,rows=[],hh=c.h!=null&&p.h!=null,ar=v=>v?`(${v>0?'▲':'▼'}${Math.abs(v)})`:'',nl=t=>esc(t).replace('\n','<br>');
+  bl.forEach(x=>{const n=Math.max(x.b.length,x.a.length);for(let i=0;i<n;i++)rows.push({x,i,n})});
+  const tN={},gN={};rows.forEach(r=>{tN[r.x.type]=(tN[r.x.type]||0)+1;const k=r.x.type+'|'+r.x.grade;gN[k]=(gN[k]||0)+1});
+  const seenT={},seenG={};let h='';
+  rows.forEach(({x,i,n})=>{const bg=`background:color-mix(in srgb,var(--${x.type}) 22%,var(--bg))`,gk=x.type+'|'+x.grade;let tr='<tr>';
+    if(!seenT[x.type]){seenT[x.type]=1;tr+=`<th class="ty" scope="rowgroup" rowspan="${tN[x.type]}" style="${bg}">${x.type}</th>`}
+    if(!seenG[gk]){seenG[gk]=1;tr+=`<th class="gr" rowspan="${gN[gk]}" style="${bg}">${esc(x.grade)}</th>`}
+    if(x.b.length>1)tr+=`<td>${esc(x.b[i]??'')}</td>`;else if(i===0)tr+=`<td rowspan="${n}">${esc(x.b[0])}</td>`;
+    if(x.a.length>1)tr+=`<td>${nl(x.a[i]??'')}</td>`;else if(i===0)tr+=`<td rowspan="${n}">${nl(x.a[0])}</td>`;
+    h+=tr+'</tr>'});
+  $('cmpBox').innerHTML=`<table class="cmp"><thead><tr><th rowspan="2">구분</th><th rowspan="2">등급</th><th>${y-1}년</th><th>${y}년</th></tr><tr><th class="cn">${p.n}개 종목${hh?`<br>(공단 ${p.h}개 종목)`:''}</th><th class="cn">${c.n}개 종목${ar(d)}${hh?`<br>(공단 ${c.h}개 종목${ar(c.h-p.h)})`:''}</th></tr></thead><tbody>${h}</tbody></table>`;
+  $('cmpMsg').textContent='';
+}
+function setYear(y,focus){
+  curYear=y;$('yrs').querySelectorAll('button').forEach(b=>{const on=+b.dataset.y===y;b.setAttribute('aria-pressed',on);if(on){b.scrollIntoView({block:'nearest',inline:'center'});if(focus)b.focus()}});
+  const es=E.filter(e=>e.y===y).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:TYPES.indexOf(a.type)-TYPES.indexOf(b.type));
+  const c=flowData.find(c=>c.y===y);
+  $('yrN').innerHTML=`<b>${y}년</b> 변천 ${es.length}건 · 연말 ${c.n}종목${es.length?' ('+TYPES.filter(t=>c[t]).map(t=>`${t} ${c[t]}`).join(', ')+')':''}`;
+  $('yrT').innerHTML=es.map(rowHtml).join('')||'<tr><td colspan="5" class="mut">이해에는 기록된 변천이 없어요</td></tr>';
+  if(view==='cmp')drawCmp();
+}
+}
+</script>
+</body>
+</html>

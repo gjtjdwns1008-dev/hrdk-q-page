@@ -226,6 +226,11 @@ jobs:
               print('집계 스니펫 주입 완료 (dist/index.html)')
           PY
 
+      - name: 종목 변천 안내 띠 주입 (본 작업과 동일 · 실패해도 배포 계속)
+        if: steps.mode.outputs.deploy == 'true'
+        run: |
+          python tools/history_banner.py dist/index.html || echo "::warning::종목 변천 안내 띠 주입 실패 — 띠 없이 배포합니다."
+
       - name: Pages 프로비저닝 확인
         if: steps.mode.outputs.deploy == 'true'
         uses: actions/configure-pages@v5

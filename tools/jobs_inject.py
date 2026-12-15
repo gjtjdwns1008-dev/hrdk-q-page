@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-jobs_inject.py — 종목 상세 화면에 '최근 한 달 채용공고' 한 줄과
-                 '확인된 우대 법령이 없습니다' 칸을 덧붙인다 (배포본 dist/index.html 에만).  [v1.0]
+jobs_inject.py — 종목 상세 화면에 '채용공고 현황' 칸과
+                 '확인된 우대 법령이 없습니다' 칸을 덧붙인다 (배포본 dist/index.html 에만).  [v1.1]
 
 ■ 하는 일
   배포 꾸러미의 홈 화면(dist/index.html) 맨 끝에 작은 자료 묶음과 표시용 스크립트를 넣는다.
   방문자가 종목 상세 화면을 열면 그 스크립트가 두 가지를 그린다.
-   1) 「법령 우대 현황」 칸 바로 아래에 '최근 한 달 채용공고 ○○건 · 고용24에서 보기' 한 줄.
-      0건이면 '최근 한 달 새로 등록된 공고 없음 · 고용24에서 전체 기간 보기'.
+   1) 「법령 우대 현황」 칸 바로 아래에 「채용공고 현황」 칸: '최근 한 달 채용공고 ○○건' + [고용24에서 보기] 버튼.
+      0건이면 '최근 한 달 새로 등록된 공고 없음' + [고용24에서 전체 기간 보기] 버튼.
    2) 우대 법령이 없는 종목에는 「법령 우대 현황」 칸을 같은 모양으로 그리고
       '확인된 우대 법령이 없습니다'라고 적는다.
+   3) 두 칸이 또렷이 보이도록 왼쪽에 굵은 색 띠를 단다(우대현황=남색, 채용공고=금색).
+      원본의 우대현황 칸 모양도 화면에서 이 모양으로 덧씌워진다(원본 파일은 그대로).
   저장소의 원본(q-page-outside_*.html)과 엑셀은 고치지 않는다. 종목 변천 안내 띠와 같은 방식이다.
 
 ■ 쓰는 법 (배포 지시서가 부른다 · 반드시 '우대법령 오버레이 주입' 단계 뒤에)
@@ -99,7 +101,21 @@ def load_jobs(path, valid_codes, max_age):
     return asof, out
 
 
-VIEW = r"""<script>
+VIEW = r"""<style id="jx-style">
+/* 두 칸을 또렷하게: 왼쪽 색 띠(우대현황=남색, 채용공고=금색). 우대현황 칸은 원본 모양 위에 덧씌운다 */
+#preflaw,#jx-nopref{border:1px solid #BCC4D4!important;border-left:5px solid #1F3864!important;border-radius:3px!important;background:#fff!important;margin:12px 0 18px!important;padding:12px 14px 12px 15px!important}
+#jx-jobs{border:1px solid #BCC4D4;border-left:5px solid #B08A1F;border-radius:3px;background:#fff;margin:12px 0 20px;padding:12px 14px 12px 15px}
+#preflaw+#jx-jobs,#jx-nopref+#jx-jobs{margin-top:-8px}
+#preflaw>div:first-child>b,#jx-nopref>div:first-child>b,#jx-jobs .jx-t{font-size:14px!important;color:var(--navy)}
+#jx-jobs .jx-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#jx-jobs .jx-s{font-size:11px;color:var(--muted)}
+#jx-jobs .jx-go{margin-left:auto;font-size:11.5px;padding:5px 10px}
+#jx-jobs .jx-b{margin-top:8px;font-size:12.5px;color:var(--ink)}
+#jx-jobs .jx-n{font-size:19px;font-weight:800;color:var(--navy-deep);margin-left:4px}
+#jx-jobs .jx-z{color:#4C5260}
+#jx-jobs .jx-f{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+</style>
+<script>
 /* Q-PAGE 덧붙임: 최근 한 달 채용공고 한 줄 + 우대 법령 없는 종목의 빈 칸 (tools/jobs_inject.py) */
 (function(){
   var box=document.getElementById('qpage-jobs'),app=document.getElementById('app');
@@ -141,15 +157,14 @@ VIEW = r"""<script>
     var it=D.items&&D.items[code];
     if(!it||app.querySelector('#jx-jobs')||!fresh())return;
     var lic=it[0],n=it[1],p=D.asof.split('-'),when=(+p[1])+'월 '+(+p[2])+'일 조회';
-    var A='style="font-size:12px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:2px;white-space:nowrap" target="_blank" rel="noopener"';
     var main=n>0
-      ?'<span style="font-size:12.5px;color:var(--ink)">최근 한 달 채용공고 <b style="font-size:15px;font-weight:800;color:var(--navy-deep)">'+n.toLocaleString('ko-KR')+'건</b></span>'
-        +'<a '+A+' data-jx="m" href="'+link(lic,true)+'">고용24에서 보기 ↗</a>'
-      :'<span style="font-size:12.5px;color:#4C5260">최근 한 달 새로 등록된 공고 없음</span>'
-        +'<a '+A+' data-jx="a" href="'+link(lic,false)+'">고용24에서 전체 기간 보기 ↗</a>';
-    var line=el('<div id="jx-jobs" class="noprint" style="margin:'+(pref?'-10px':'12px')+' 0 18px;padding:4px 14px 0">'
-      +'<div style="display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap">'+main+'</div>'
-      +'<p style="margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all">고용24 인증 공고 · 상용직 기준 · '+when+' · 고용24 화면에서는 조금 더 많이 보일 수 있습니다 · 자료: 고용노동부 고용24</p>'
+      ?'<span>최근 한 달 채용공고</span> <b class="jx-n">'+n.toLocaleString('ko-KR')+'건</b>'
+      :'<span class="jx-z">최근 한 달 새로 등록된 공고 없음</span>';
+    var line=el('<div id="jx-jobs" class="noprint">'
+      +'<div class="jx-h"><b class="jx-t">채용공고 현황</b><span class="jx-s">고용24에 최근 한 달 동안 새로 등록된 공고</span>'
+      +'<a class="btn jx-go" target="_blank" rel="noopener" data-jx="'+(n>0?'m':'a')+'" href="'+link(lic,n>0)+'">'+(n>0?'고용24에서 보기 ↗':'고용24에서 전체 기간 보기 ↗')+'</a></div>'
+      +'<div class="jx-b">'+main+'</div>'
+      +'<p class="jx-f">고용24 인증 공고 · 상용직 기준 · '+when+' · 고용24 화면에서는 조금 더 많이 보일 수 있습니다 · 자료: 고용노동부 고용24</p>'
       +'</div>');
     var a=line.querySelector('a[data-jx="m"]');   /* 누르는 날 기준으로 '최근 30일'을 다시 맞춘다 */
     if(a){var fix=function(){a.href=link(lic,true)};a.addEventListener('mousedown',fix);a.addEventListener('touchstart',fix,{passive:true});a.addEventListener('focus',fix)}

@@ -204,6 +204,30 @@ jobs:
             echo "::warning::pref_export.json 다운로드 실패 — 순정본으로 배포합니다."
           fi
 
+      - name: 채용공고 한 줄·우대현황 빈 칸 덧붙이기 (본 작업과 동일 · 실패해도 배포 계속)
+        if: steps.mode.outputs.deploy == 'true'
+        run: |
+          JOBS_URL="https://gjtjdwns1008-dev.github.io/hrdk-q-radar/worknet_jobs.json"
+          if curl -fsSL --retry 3 --retry-delay 5 "$JOBS_URL" -o worknet_jobs.json; then
+            JOBS_FILE="worknet_jobs.json"
+          else
+            JOBS_FILE=""
+            echo "::warning::worknet_jobs.json 다운로드 실패 — 채용공고 줄 없이 배포합니다."
+          fi
+          set +e
+          python tools/jobs_inject.py dist/index.html $JOBS_FILE 2>&1 | tee jobs.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$RC" -ne 0 ]; then
+            echo "::warning::채용공고·우대현황 덧붙이기 실패 — 덧붙임 없이 배포합니다."
+          fi
+          {
+            echo '### 채용공고 한 줄·우대현황 빈 칸'
+            echo '```'
+            tail -8 jobs.log 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: 방문자 집계 스니펫 주입 (본 작업과 동일 · 외부 최신판에만)
         if: steps.mode.outputs.deploy == 'true'
         run: |
